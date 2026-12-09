@@ -1,121 +1,96 @@
 (() => {
-  const products = window.PRODUCTS || [];
-  const stock = products.filter(p => p.status === 'stock');
-  const preorder = products.filter(p => p.status === 'preorder');
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const cash = n => `$${Number(n).toFixed(2)}`;
-  const bag = JSON.parse(localStorage.getItem('cwt-demo-bag') || '{}');
+  const items = window.PRODUCTS || [];
+  const stock = items.filter(p => p.status === 'stock');
+  const presale = items.filter(p => p.status === 'presale');
 
-  function art(p) {
-    if (p.photo) return `<img src="assets/products/${p.photo}" alt="${p.character} plush" loading="lazy">`;
-    return '';
-  }
-  function card(p) {
-    const isPre = p.status === 'preorder';
-    const price = cash(p.price);
-    const action = isPre ? 'Reserve' : 'Add to Cart';
-    return `<li class="${p.id}" data-card-id="${p.id}"><div class="cover">
-      <div class="ProductImage QuickView"><a href="#${isPre?'preorder':'shop'}" data-quickview="${p.id}">${art(p)}</a><button class="QuickViewBtn" type="button" data-quickview="${p.id}">Quick View</button></div>
-      <div class="ProductDetails"><strong><a href="#${isPre?'preorder':'shop'}" data-quickview="${p.id}">${p.name}</a></strong></div>
-      <div class="ProductPriceRating"><strong>${price}</strong></div>
-      <div class="ProductActionAdd"><button type="button" class="btn addToCartButton" data-add="${p.id}">${action}</button><button class="wish" type="button" data-wish="${p.id}" title="Add to Wishlist" aria-label="Add ${p.name} to wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8A4.3 4.3 0 0 1 12 6.4a4.3 4.3 0 0 1 8.8 2.4Z"/></svg></button><button class="wish compare" type="button" data-compare="${p.id}" title="Compare" aria-label="Compare ${p.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13l-3-3m3 3-3 3M17 17H4l3 3m-3-3 3-3"/></svg></button></div>
-    </div></li>`;
-  }
-  function renderCatalog(targetId, countId, sortId) {
-    const target = document.getElementById(targetId);
-    const sort = document.getElementById(sortId)?.value || 'featured';
-    let list = [...stock];
-    if (sort === 'az') list.sort((a,b)=>a.name.localeCompare(b.name));
-    if (sort === 'za') list.sort((a,b)=>b.name.localeCompare(a.name));
-    if (sort === 'priceasc') list.sort((a,b)=>a.price-b.price);
-    if (sort === 'pricedesc') list.sort((a,b)=>b.price-a.price);
-    if (sort === 'newest') list.reverse();
-    if (target) target.innerHTML = list.map(card).join('');
-    const count = document.getElementById(countId);
-    if (count) count.textContent = `${list.length} items`;
-  }
-  function renderAllCatalogs() {
-    renderCatalog('home-products','home-count','home-sort');
-    renderCatalog('shop-products','shop-count','sort-products');
-  }
-  renderAllCatalogs();
-  document.querySelector('#home-sort').addEventListener('change',()=>renderCatalog('home-products','home-count','home-sort'));
-  document.querySelector('#sort-products').addEventListener('change',()=>renderCatalog('shop-products','shop-count','sort-products'));
-  document.querySelector('#preorder-products').innerHTML = preorder.map(card).join('');
+  /* ---------- product cards ---------- */
+  const card = p => {
+    const rare = p.pcs <= 500;
+    const flags = [p.tag === 'New' ? '<span class="flag new">New</span>' : '', rare ? '<span class="flag rare">Rare</span>' : ''].join('');
+    const art = p.photo
+      ? `<img class="photo" src="assets/products/${p.photo}" alt="${p.name}" loading="lazy">`
+      : `<span class="soon">Photo coming soon</span>`;
+    const label = p.status === 'presale' ? 'Pre-order' : 'Add to Cart';
+    return `<li class="card">
+      <div class="top"><span>${p.pcs.toLocaleString()} pcs</span><span class="flags">${flags}</span></div>
+      <div class="art"><img class="burst" src="assets/ab-burst.svg" alt="" aria-hidden="true">${art}</div>
+      <h3>${p.name}</h3><div class="price">${cash(p.price)}</div>
+      <button class="btn" data-add="${p.id}">${label}</button></li>`;
+  };
 
-  const pageNames = {home:'Angry Birds Classic',shop:'Angry Birds Classic',preorder:'Pre-orders & Reservations',about:'About Us',shipping:'Shipping & Returns',museum:'CWT Museum',contact:'Contact Us',account:'My Account',cart:'Shopping Cart',compare:'Compare Products',giftcert:'Gift Certificates'};
-  const pages = [...document.querySelectorAll('[data-view]')];
+  let group = 'all', term = '';
+  function renderGrid() {
+    const list = stock.filter(p => (group === 'all' || p.group === group) && p.name.toLowerCase().includes(term));
+    $('#grid').innerHTML = list.length ? list.map(card).join('') : '<li>No matches.</li>';
+    $('#count').textContent = `${list.length} item${list.length === 1 ? '' : 's'}`;
+  }
+  $('#collection').addEventListener('change', e => { group = e.target.value; renderGrid(); });
+  $('#search-form').addEventListener('submit', e => {
+    e.preventDefault(); term = $('#q').value.trim().toLowerCase(); renderGrid();
+    if (location.hash !== '#angry-birds') location.hash = '#angry-birds'; else route();
+  });
+  $('#presale-grid').innerHTML = presale.map(card).join('');
+  renderGrid();
+
+  /* ---------- routing (hash) ---------- */
+  const titles = {home:1, 'angry-birds':1, presale:1, about:1, shipping:1, contact:1, museum:1, account:1, cart:1};
   function route() {
-    const path = (location.hash || '#home').slice(1).split('?')[0];
-    const view = pageNames[path] ? path : 'home';
-    pages.forEach(p=>p.classList.toggle('active',p.dataset.view===view));
-    document.querySelector('#breadcrumb-current').textContent=pageNames[view];
-    document.body.id=view==='home'?'home':'category';
-    document.querySelector('#classic-banner').style.display='';
-    document.querySelector('.PageMenu').classList.remove('menu-open');
-    document.querySelector('#mobile-menu').setAttribute('aria-expanded','false');
-    if(view==='cart')renderCart();
-    window.scrollTo({top:0,behavior:'smooth'});
+    let v = (location.hash || '#home').slice(1);
+    if (!titles[v]) v = 'home';
+    const view = v === 'angry-birds' ? 'home' : v;     // both show the full collection
+    $$('.view').forEach(s => s.classList.toggle('on', s.dataset.view === view));
+    $$('#menu a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + v));
+    $('#menu').classList.remove('open'); $('#menu-btn').setAttribute('aria-expanded', 'false');
+    if (v === 'cart') renderCart();
+    if (v === 'home') { term = ''; $('#q').value = ''; renderGrid(); }
+    scrollTo({top: 0});
   }
-  window.addEventListener('hashchange',route); route();
-  document.querySelector('#mobile-menu').addEventListener('click',e=>{
-    const open=document.querySelector('.PageMenu').classList.toggle('menu-open');
-    e.currentTarget.setAttribute('aria-expanded',String(open));
+  addEventListener('hashchange', route); route();
+  $('#menu-btn').addEventListener('click', e => {
+    const open = $('#menu').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(open));
   });
 
-  function knownBagEntries(){return Object.entries(bag).filter(([id,q])=>q>0&&products.some(p=>p.id===id));}
-  function updateBag(){
-    for(const id of Object.keys(bag))if(!products.some(p=>p.id===id))delete bag[id];
-    localStorage.setItem('cwt-demo-bag',JSON.stringify(bag));
-    const entries=knownBagEntries();
-    const count=entries.reduce((n,[,q])=>n+q,0);
-    const subtotal=entries.reduce((sum,[id,q])=>{const p=products.find(x=>x.id===id);return sum+(p.status==='preorder'?(p.deposit||p.price):p.price)*q;},0);
-    document.querySelector('#top-cart-count').textContent=`(${count} Item${count===1?'':'s'})`;
-    document.querySelector('#header-cart-summary').textContent=`${count} Item${count===1?'':'s'} / ${cash(subtotal)}`;
-    renderCart();
+  /* ---------- demo cart (localStorage; replaced by Shopify later) ---------- */
+  let bag = {};
+  try { bag = JSON.parse(localStorage.getItem('cwt-bag') || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem('cwt-bag', JSON.stringify(bag)); } catch (e) {} };
+  const entries = () => Object.entries(bag).filter(([id, q]) => q > 0 && items.some(p => p.id === id));
+  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); }
+  function renderCart() {
+    $('#cart-count').textContent = entries().reduce((n, [, q]) => n + q, 0);
+    const body = $('#cart-body'); if (!body || !$('[data-view=cart]').classList.contains('on')) return;
+    const rows = entries();
+    if (!rows.length) { body.innerHTML = '<p>Your cart is empty.</p><a class="btn solid" href="#angry-birds" style="display:inline-block;text-decoration:none">Continue shopping</a>'; return; }
+    let sub = 0;
+    body.innerHTML = `<table class="cart-table"><thead><tr><th>Item</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr></thead><tbody>${rows.map(([id, q]) => {
+      const p = items.find(x => x.id === id); sub += p.price * q;
+      return `<tr><td>${p.name}</td><td>${cash(p.price)}</td><td><button data-q="${id}" data-d="-1">−</button> ${q} <button data-q="${id}" data-d="1">+</button></td><td>${cash(p.price * q)}</td><td><button data-rm="${id}">Remove</button></td></tr>`;
+    }).join('')}</tbody><tfoot><tr><th colspan="3">Subtotal (placeholder prices)</th><th>${cash(sub)}</th><th></th></tr></tfoot></table>
+    <p><button class="btn solid" disabled title="Connects with Shopify">Checkout (coming with Shopify)</button></p>`;
   }
-  function addProduct(id){
-    const p=products.find(x=>x.id===id);if(!p)return;
-    bag[id]=(bag[id]||0)+1;updateBag();
-    const fly=document.querySelector('#cart-flyout');
-    document.querySelector('#flyout-message').textContent=p.status==='preorder'?'Reservation deposit placeholder added':`${p.name} added to shopping cart`;
-    fly.classList.add('open');clearTimeout(window.cwtFlyoutTimer);window.cwtFlyoutTimer=setTimeout(()=>fly.classList.remove('open'),4000);
-  }
-  function renderCart(){
-    const host=document.querySelector('#cart-content');if(!host)return;
-    const entries=knownBagEntries();
-    if(!entries.length){host.innerHTML='<p>Your shopping cart is empty.</p><a class="btn" href="#shop">Continue Shopping</a>';return;}
-    let subtotal=0;
-    const rows=entries.map(([id,q])=>{const p=products.find(x=>x.id===id);const linePrice=p.status==='preorder'?(p.deposit||p.price):p.price;const total=linePrice*q;subtotal+=total;const priceLabel=p.status==='preorder'?`${cash(linePrice)} deposit`:`${cash(linePrice)}`;return `<tr><td>${p.name}${p.status==='preorder'?` <small>(toward ${cash(p.price)} proposed price)</small>`:''}</td><td>${priceLabel}</td><td><button data-qty="${id}" data-step="-1">−</button> ${q} <button data-qty="${id}" data-step="1">+</button></td><td>${cash(total)}</td><td><button data-remove="${id}">Remove</button></td></tr>`;}).join('');
-    host.innerHTML=`<table class="cart-table"><thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th colspan="3">Subtotal (demo prices)</th><th>${cash(subtotal)}</th><th></th></tr></tfoot></table>`;
-  }
-  updateBag();
-
-  const quickview=document.querySelector('#quickview');
-  function showQuickview(id){
-    const p=products.find(x=>x.id===id);if(!p)return;
-    quickview.innerHTML=`<div class="quickview-box"><button class="quickview-close" aria-label="Close quick view">×</button><div class="quickview-image">${art(p)}</div><div class="quickview-details"><small>${p.status==='preorder'?'PRE-ORDER':'ANGRY BIRDS CLASSIC'}</small><h2>${p.name}</h2><p>${p.status==='preorder'?'Proposed full price; checkout is not connected.':'Demo listing using the supplied product photograph.'}</p><strong>${p.status==='preorder'?`${cash(p.price)} proposed price`:`${cash(p.price)}`}</strong><p><button class="btn" data-add="${p.id}">${p.status==='preorder'?'Reserve with $5 deposit':'Add to Cart'}</button></p><p class="demo-note">Proof of concept only; checkout is not connected.</p></div></div>`;
-    quickview.classList.add('visible');
-  }
-  function toast(text){const fly=document.querySelector('#cart-flyout');document.querySelector('#flyout-message').textContent=text;fly.classList.add('open');clearTimeout(window.cwtFlyoutTimer);window.cwtFlyoutTimer=setTimeout(()=>fly.classList.remove('open'),3500);}
-  document.addEventListener('click',e=>{
-    const add=e.target.closest('[data-add]');if(add){addProduct(add.dataset.add);return;}
-    const qty=e.target.closest('[data-qty]');if(qty){const id=qty.dataset.qty;bag[id]=(bag[id]||0)+Number(qty.dataset.step);if(bag[id]<=0)delete bag[id];updateBag();return;}
-    const remove=e.target.closest('[data-remove]');if(remove){delete bag[remove.dataset.remove];updateBag();return;}
-    const quick=e.target.closest('[data-quickview]');if(quick){e.preventDefault();showQuickview(quick.dataset.quickview);return;}
-    const wish=e.target.closest('[data-wish]');if(wish){toast('Wishlist connects when Shopify customer accounts are enabled.');return;}
-    const compare=e.target.closest('[data-compare]');if(compare){toast('Product comparison is a preview only.');return;}
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-add]');
+    if (a) { bag[a.dataset.add] = (bag[a.dataset.add] || 0) + 1; save(); renderCart(); toast('Added to cart'); return; }
+    const q = e.target.closest('[data-q]');
+    if (q) { bag[q.dataset.q] = (bag[q.dataset.q] || 0) + Number(q.dataset.d); if (bag[q.dataset.q] <= 0) delete bag[q.dataset.q]; save(); renderCart(); return; }
+    const r = e.target.closest('[data-rm]');
+    if (r) { delete bag[r.dataset.rm]; save(); renderCart(); }
   });
-  quickview.addEventListener('click',e=>{if(e.target===quickview||e.target.closest('.quickview-close'))quickview.classList.remove('visible');});
-  document.querySelector('#cart-flyout-close').addEventListener('click',()=>document.querySelector('#cart-flyout').classList.remove('open'));
-  document.querySelector('#search-form').addEventListener('submit',e=>{e.preventDefault();const term=document.querySelector('#search_query').value.trim().toLowerCase();const list=stock.filter(p=>`${p.name} ${p.character}`.toLowerCase().includes(term));document.querySelector('#shop-products').innerHTML=list.map(card).join('');document.querySelector('#shop-count').textContent=`${list.length} items`;document.querySelector('#sort-products').value='featured';location.hash='#shop';});
+  renderCart();
 
-  const instagramSlides=[...document.querySelectorAll('.instagram-post-slide')];
-  const instagramDots=document.querySelector('#instagram-dots');
-  let instagramIndex=0;
-  instagramDots.innerHTML=instagramSlides.map((_,i)=>`<button type="button" aria-label="Show Instagram post ${i+1}" class="${i===0?'active':''}" data-instagram-index="${i}"></button>`).join('');
-  function setInstagram(i){instagramIndex=(i+instagramSlides.length)%instagramSlides.length;instagramSlides.forEach((slide,n)=>slide.classList.toggle('active',n===instagramIndex));instagramDots.querySelectorAll('button').forEach((dot,n)=>dot.classList.toggle('active',n===instagramIndex));}
-  document.querySelector('#instagram-prev').addEventListener('click',()=>setInstagram(instagramIndex-1));
-  document.querySelector('#instagram-next').addEventListener('click',()=>setInstagram(instagramIndex+1));
-  instagramDots.addEventListener('click',e=>{const dot=e.target.closest('[data-instagram-index]');if(dot)setInstagram(Number(dot.dataset.instagramIndex));});
-  setInterval(()=>setInstagram(instagramIndex+1),9000);
+  /* ---------- museum (reads museum.js) ---------- */
+  const lb = $('#lightbox');
+  $('#museum').innerHTML = (window.MUSEUM || []).map(m => {
+    const src = `assets/museum/${m.file}`;
+    const media = m.type === 'pdf'
+      ? `<a class="pdf" href="${src}" target="_blank" rel="noopener">PDF ↗</a>`
+      : `<img class="thumb" src="${src}" alt="${m.title}" data-zoom="${src}" loading="lazy">`;
+    return `<figure class="m-item">${media}<figcaption><b>${m.title}</b>${m.caption || ''}</figcaption></figure>`;
+  }).join('');
+  $('#museum').addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z) { $('img', lb).src = z.dataset.zoom; lb.hidden = false; } });
+  lb.addEventListener('click', () => { lb.hidden = true; });
+
 })();

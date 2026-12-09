@@ -5,76 +5,85 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Commonwealth Toy Store — Angry Birds Classic</title>
-  <link rel="stylesheet" href="assets/legacy/base.css">
-  <link rel="stylesheet" href="assets/legacy/store.css">
-  <link rel="stylesheet" href="assets/legacy/theme.css">
-  <link rel="stylesheet" href="assets/legacy/artify.css">
-  <link rel="stylesheet" href="assets/legacy/grid.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body id="home">
-<div class="page">
-  <div class="header">
-    <div class="TopMenu"><div class="inner">
-  <div class="FloatLeft"><a class="headercurrency" href="#shipping">All prices are in USD</a></div>
-  <div class="FloatRight menucover"><ul><li><a href="#compare">Compare <strong>(0 Item)</strong></a></li><li><a href="#account">My Account</a></li><li><a href="#giftcert">Gift Certificates</a></li><li class="last"><a href="#account">Sign in</a> or <a href="#account">Create an account</a></li></ul></div>
-</div></div>
-    <div id="Header"><div class="inner clearfix">
-      <div id="socnet" class="Block SocialConnect Moveable Panel"><h4>Connect with us</h4><ul><li><a href="#about" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.2V13H10v8z"/></svg></a></li><li><a href="#about" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 3H22l-6.8 7.8L23.2 21h-6.3L12 14.8 6.6 21H3.4l7.3-8.4L3 3h6.5l4.5 5.9zm-1.1 16h1.7L8.4 4.9H6.6z"/></svg></a></li></ul></div>
-      <div id="Logo"><a href="#home"><img src="assets/cwt-toy-store-2016.png" alt="Commonwealth Toy Store"></a></div>
-      <div class="header-right"><div class="headright-midd">
-        <div class="desktopView shoppingCartLink"><ul><li class="last CartLink"><a href="#cart" title="View Cart"><div class="FloatLeft mr10 carttext"><b>Shopping Cart</b><br><span class="item" id="header-cart-summary">0 items / $0.00</span></div><i class="icon icon-shopping-cart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></i></a></li></ul></div>
-        <div id="SearchForm" class="clearfix"><form id="search-form"><label for="search_query">Search products</label><input type="text" id="search_query" class="Textbox" placeholder="Search"><button class="Button" type="submit" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.2 4.2"/></svg></button></form></div>
-      </div></div>
-    </div></div>
-    <div class="PageMenu clearfix"><div class="inner">
-      <span class="homeicon First"><a href="#home" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg></a></span>
-      <nav class="desktopView mobileSideMenu" aria-label="Store navigation">
-  <ul class="sf-menu sf-horizontal">
-    <li><a href="#shop">Angry Birds Classic</a></li>
-    <li><a href="#shop">In-stock items</a></li>
-    <li><a href="#preorder">Pre-orders</a></li>
-    <li><a href="#about">About Us</a></li>
-    <li><a href="#shipping">Shipping &amp; Returns</a></li>
-    <li><a href="#museum">CWT Museum</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-      <button class="mobileMenuIcon" id="mobile-menu" aria-expanded="false">Menu</button>
-    </div></div>
+<body>
+<header class="site-head">
+  <div class="topbar">
+    <div class="social">
+      <a href="https://www.youtube.com/@MaximusOverdrive/videos" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3z"/></svg></a>
+      <a href="https://www.instagram.com/maximusovrdrv/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2"/></svg></a>
+    </div>
+    <nav class="acct" aria-label="Account">
+      <a href="#account">My Account</a><a href="#account">Sign In</a>
+      <a href="#cart" class="cartlink">Shopping Cart <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.200 11.100a2 2 0 0 0 2 1.600h8.500a2 2 0 0 0 1.900-1.400L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><b id="cart-count">0</b></a>
+    </nav>
   </div>
-  <div class="main"><div class="inner">
-    <div class="Block Moveable Panel Breadcrumb"><ul><li><a href="#home"><svg class="breadcrumb-home" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</a></li><li id="breadcrumb-current">Angry Birds Classic</li></ul></div>
-    <div class="Block BlockContent banner_category_page_top" id="classic-banner"><p><img src="assets/angry-birds-classic-banner.jpg" alt="Angry Birds Classic" class="classic-banner-image"></p></div>
-    <div class="store-layout">
-      
-      <div class="Content Wide" id="LayoutColumn1">
-        <section class="store-page active" id="view-home" data-view="home">
-  <h1 class="TitleHeading">Angry Birds Classic</h1><div class="product-nav"><span id="home-count">19 items</span><div class="SortBox"><label for="home-sort">Sort by:</label> <select id="home-sort"><option value="bestselling">Bestselling</option><option value="az">Alphabetical: A to Z</option><option value="za">Alphabetical: Z to A</option><option value="priceasc">Price: Low to High</option><option value="pricedesc">Price: High to Low</option></select></div></div>
-  <ul class="ProductList catalog-list" id="home-products"></ul>
-  <div class="media-row" aria-label="Video and social posts">
-    <section class="media-tile youtube-tile"><h2>Angry Birds Video</h2><div class="youtube-frame"><iframe src="https://www.youtube.com/embed/HqhCAXqZarM?rel=0" title="Angry Birds video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></section>
-    <section class="media-tile instagram-tile" aria-label="Commonwealth Toy Instagram posts"><h2>Instagram Posts</h2><div class="instagram-stage" id="instagram-stage">
-      <blockquote class="instagram-media instagram-post-slide active" data-instgrm-permalink="https://www.instagram.com/p/BVFpxOXDKHZ/" data-instgrm-version="14"><a href="https://www.instagram.com/p/BVFpxOXDKHZ/" target="_blank" rel="noopener noreferrer">View this Instagram post</a></blockquote>
-      <blockquote class="instagram-media instagram-post-slide" data-instgrm-permalink="https://www.instagram.com/p/BRleZnijnN_/" data-instgrm-version="14"><a href="https://www.instagram.com/p/BRleZnijnN_/" target="_blank" rel="noopener noreferrer">View this Instagram post</a></blockquote>
-      <blockquote class="instagram-media instagram-post-slide" data-instgrm-permalink="https://www.instagram.com/p/BOU8FJcjz7b/" data-instgrm-version="14"><a href="https://www.instagram.com/p/BOU8FJcjz7b/" target="_blank" rel="noopener noreferrer">View this Instagram post</a></blockquote>
-      <div class="instagram-controls"><button type="button" id="instagram-prev" aria-label="Previous Instagram post">‹</button><div id="instagram-dots" class="instagram-dots"></div><button type="button" id="instagram-next" aria-label="Next Instagram post">›</button></div>
-    </div></section>
-    <section class="media-tile ad-tile" aria-label="Commonwealth Toy Store advertisement"><img class="ad-static-image" src="assets/ads/may-the-fourth.png" alt="Star Wars Day May the 4th artwork"></section>
+  <div class="brand">
+    <a href="#home" class="logo"><img src="assets/logo.png" alt="Commonwealth Toy Store"></a>
+    <form id="search-form" class="search" role="search"><label class="sr" for="q">Search products</label><input id="q" type="search" placeholder="Search"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.800" cy="10.800" r="6.300"/><path d="m16 16 4.200 4.200"/></svg></button></form>
   </div>
-</section>
-<section class="store-page" id="view-shop" data-view="shop">
-          <h1 class="TitleHeading">Angry Birds Classic — In Stock</h1><div class="CategoryDescription"><p>Current warehouse listings. Demo prices are for layout purposes.</p></div>
-          <div class="product-nav"><span id="shop-count">19 items</span><div class="SortBox"><label for="sort-products">Sort by:</label> <select id="sort-products"><option value="bestselling">Bestselling</option><option value="newest">Newest Items</option><option value="bestselling">Bestselling</option><option value="az">Alphabetical: A to Z</option><option value="za">Alphabetical: Z to A</option><option value="priceasc">Price: Low to High</option><option value="pricedesc">Price: High to Low</option></select></div></div>
-          <ul class="ProductList catalog-list" id="shop-products"></ul>
-        </section>
-        <section class="store-page" id="view-preorder" data-view="preorder">
-          <h1 class="TitleHeading">Pre-orders &amp; Reservations</h1><div class="CategoryDescription"><p>Help us gauge interest in this potential Classic release. Reservations shown here are non-binding and do not collect customer information.</p></div>
-          <div class="Block preorder-feature"><img src="assets/products/TheBlues.png" alt="The Blues plush three-pack" class="preorder-banner"><div class="preorder-copy"><h2>The Blues three-pack</h2><p>Three blue birds together in one potential Classic release. If thousands of fans raise their hands, CWT can consider moving the trio toward production.</p><p class="deposit-line"><strong>Proposed full price: $99.99</strong> <span>· Reserve with a $5.00 deposit</span></p><button class="btn deposit-button" data-add="blues-pack">Reserve with $5 deposit</button><p class="demo-note">Proof of concept only. The cart shows the placeholder deposit; checkout and payment are not connected.</p></div></div>
-          <h2 class="TitleHeading">More pre-orders</h2><ul class="ProductList preorder-list" id="preorder-products"></ul>
-        </section>
-        <section class="store-page content-page" id="view-about" data-view="about"><h1 class="TitleHeading">About Commonwealth Toy &amp; Novelty</h1><div class="PageContent"><img class="about-mark" src="assets/cwt-toy-store-2016.png" alt="Commonwealth Toy Store"><h2>Welcome to our toy store</h2><p>Commonwealth Toy &amp; Novelty Co., Inc. is preparing for a possible return of Angry Birds Classic merchandise. This page will share the company story and launch details as the relaunch takes shape.</p><p>This proof of concept carries over the familiar storefront and product browsing format, now focused on the Angry Birds Classic collection.</p></div></section>
-        <section class="store-page content-page" id="view-shipping" data-view="shipping"><h1 class="TitleHeading">Shipping &amp; Returns</h1><div class="PageContent">
+  <nav class="mainnav" aria-label="Main">
+    <button id="menu-btn" class="menu-btn" aria-expanded="false">☰ Menu</button>
+    <ul id="menu">
+      <li><a href="#home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg> Home</a></li>
+      <li><a href="#angry-birds">Angry Birds</a></li>
+      <li><a href="#presale">Presale</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#shipping">Shipping</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#museum">Museum</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- banner: SVG scales to the full phone width in portrait, never cropped -->
+  <div class="banner"><img src="assets/ab-banner.svg" width="1520" height="300" alt="Angry Birds"></div>
+
+  <section class="view" data-view="home">
+    <div class="shelf">
+      <div class="shelf-main">
+        <div class="collection-bar">
+          <label class="sr" for="collection">Collection</label>
+          <select id="collection">
+            <option value="all">Angry Birds Classic Collection</option>
+            <option value="Birds">Birds</option>
+            <option value="Pigs">Pigs</option>
+            <option value="Hats">Hats (sold separately)</option>
+          </select>
+          <span id="count"></span>
+        </div>
+        <ul class="grid" id="grid"></ul>
+      </div>
+    </div>
+
+    <h2 class="media-h">From around the flock</h2>
+    <div class="media" id="media">
+      <a class="tile t-insta" href="https://www.instagram.com/maximusovrdrv/" target="_blank" rel="noopener"><i class="n">1</i>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2"/></svg>
+        <b>Instagram</b><span>@maximusovrdrv ›</span></a>
+      <a class="tile t-yt" href="https://www.youtube.com/@MaximusOverdrive/videos" target="_blank" rel="noopener"><i class="n">2</i>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3z"/></svg>
+        <b>YouTube</b><span>Watch our videos ›</span></a>
+      <a class="tile t-amz" href="#" target="_blank" rel="noopener sponsored"><i class="n">3</i>
+        <b class="amz">amazon</b><span>Find us on Amazon ›</span></a>
+    </div>
+  </section>
+
+  <section class="view" data-view="presale">
+    <h1>Presale</h1>
+    <p class="lead">Reserve the next release before it ships. Placeholder pricing; checkout connects with Shopify.</p>
+    <ul class="grid presale-grid" id="presale-grid"></ul>
+  </section>
+
+  <section class="view page" data-view="about">
+    <h1>About Commonwealth Toy &amp; Novelty</h1>
+    <p>Commonwealth Toy &amp; Novelty Co., Inc. is preparing a 2027 return of Angry Birds Classic plush. This page will carry the company story and launch details as the line takes shape.</p>
+  </section>
+
+  <section class="view page" data-view="shipping"><h1>Shipping &amp; Returns</h1>
+    
           <h2>Shipping</h2><p>When you place an order, please allow 2 -3 business day for your order to be processed. We will estimate shipping and delivery dates for you based on the availability of your items and the shipping options you choose. Depending on the shipping provider you choose, shipping date estimates may appear on the shipping quotes page.Please allow extra shipping time for orders shipping to Alaska, Hawaii, Puerto Rico, US Virgin Islands and any territory outside the U.S. Please also note that the shipping rates for many items we sell are weight-based. The weight of any such item can be found on its detail page. To reflect the policies of the shipping companies we use, all weights will be rounded up to the next full pound. Note that there are restrictions on some products, and some products cannot be shipped to International destinations.</p><p>Note: For shipments to APO/FPO addresses, allow a minimum of 4 weeks for shipping.</p>
           <h2>International Shipping</h2><p>For international orders please allow 1-2 business days for your order to be processed. Our international shipping cost does not include duties and taxes. Please be advised that you will be responsible for any duties and taxes that may be additionally required by the country you request shipment to. International orders will take anywhere between 3 weeks to 1 month to arrive after order has been shipped, this is our default ship speed to minimize shipping cost for our international customers.</p>
           <h2>International Tracking</h2><p>Our international orders are processed by your countires local post office. Please use the following link to track your package: <a href="http://mailviewrecipient.fedex.com/" target="_blank" rel="noopener noreferrer">http://mailviewrecipient.fedex.com/</a></p>
@@ -84,21 +93,44 @@
           <h2>Defective Products</h2><p>If you received an item that was defective please contact us via email: <a href="mailto:info@commonwealthtoy.nyc">info@commonwealthtoy.nyc</a></p>
           <h2>Packing and Sending your Return</h2><ol><li>You must include a printed copy of the RMA &amp; original invoice.</li><li>Pack the items securely in a box. This can be either the box in which the items arrived, or one of your own. Please ensure all old shipping labels and barcodes have been removed.</li><li>Affix the return label securely to the outside of the box.</li><li>Send your Return to us using a convenient insured or trackable shipping that is convenient for you.</li></ol><p>All returns must be sent to:</p><address>1440 Broadway<br>4th Floor<br>New York, NY 10010<br>Att: Returns</address>
           <h2>Requesting a Refund</h2><p>Eligible refunds will be issued to the original method of payment and will include the cost of the item plus applicable sales tax, minus any applicable restocking fees. Cost of shipping will NOT be refunded on returned items. Please allow 14 days to process your return. You will receive notification via e-mail confirming that your return has been received and processed. You can also log into your account to confirm whether your return has been received and processed. Please allow up to two billing cycles for any eligible refund to appear on your credit card statement.</p>
-        </div></section>
-        <section class="store-page content-page" id="view-museum" data-view="museum"><h1 class="TitleHeading">CWT Museum &amp; Archive</h1><div class="PageContent"><p>A growing archive of Commonwealth Toy &amp; Novelty Co. catalogs, advertisements, packaging, photographs, and other company history.</p><figure class="museum-photo"><img src="assets/museum/2010-geekchicdaily-samples.jpeg" alt="Angry Birds plush samples photographed for GeekChicDaily in 2010"><figcaption>Photo of the original 2010 Angry Birds plush samples given to GeekChicDaily for preview back in October 2010.</figcaption></figure><div class="museum-placeholder"><strong>More archive material coming soon</strong><p>Approved PDFs and images can be added here as they are prepared for fans.</p></div></div></section>
-        <section class="store-page content-page" id="view-contact" data-view="contact"><h1 class="TitleHeading">Contact Us</h1><div class="PageContent contact-page"><div class="contact-details"><h2>Commonwealth Toy &amp; Novelty Co., Inc.</h2><address>1440 Broadway<br>4th Floor<br>New York, NY 10010</address><p>Email: <a href="mailto:info@commonwealthtoy.nyc">info@commonwealthtoy.nyc</a></p></div><div class="map-frame"><iframe title="Map to 1440 Broadway, New York" src="https://www.google.com/maps?q=1440%20Broadway%2C%20New%20York%2C%20NY&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></section>
-        <section class="store-page content-page" id="view-compare" data-view="compare"><h1 class="TitleHeading">Compare Products</h1><div class="PageContent"><p>Product comparison is a preview in this proof of concept.</p><a href="#shop" class="btn">Browse Products</a></div></section>
-        <section class="store-page content-page" id="view-giftcert" data-view="giftcert"><h1 class="TitleHeading">Gift Certificates</h1><div class="PageContent"><p>Gift certificates are not configured in this proof of concept. They can be added through Shopify when the store is set up.</p></div></section>
-        <section class="store-page content-page" id="view-account" data-view="account"><h1 class="TitleHeading">My Account</h1><div class="PageContent"><h2>Shopify customer accounts</h2><p>Account sign-in will connect through Shopify when the live store is configured. This demo does not create accounts or collect customer data.</p><a href="#shop" class="btn">Continue Shopping</a></div></section>
-        <section class="store-page content-page" id="view-cart" data-view="cart"><h1 class="TitleHeading">Shopping Cart</h1><div class="PageContent"><div id="cart-content"></div><p class="demo-note">This is a local demo cart. Shopify checkout is not connected, so no order or payment can be submitted.</p><button class="btn disabled" disabled>Shopify Checkout (not connected)</button></div></section>
-      </div>
+        
+  </section>
+
+  <section class="view page" data-view="contact">
+    <h1>Contact Us</h1>
+    <div class="contact">
+      <div><h2>Commonwealth Toy &amp; Novelty Co., Inc.</h2><address>1440 Broadway<br>4th Floor<br>New York, NY 10010</address><p>Email: <a href="mailto:info@commonwealthtoy.nyc">info@commonwealthtoy.nyc</a></p></div>
+      <iframe title="Map to 1440 Broadway, New York" src="https://www.google.com/maps?q=1440%20Broadway%2C%20New%20York%2C%20NY&output=embed" loading="lazy" allowfullscreen></iframe>
     </div>
-  </div></div>
-  <div class="newsletter-subscription"><div class="inner"><h4>Commonwealth Toy Store</h4><span>Angry Birds Classic · Shop the flock, revisit the archive</span></div></div>
-  <footer class="footer-links"><div class="inner footer-inner"><div>Commonwealth Toy &amp; Novelty Co., Inc.</div><nav><a href="#about">About Us</a><a href="#shipping">Shipping &amp; Returns</a><a href="#museum">CWT Museum</a><a href="#contact">Contact</a></nav><small>Copyright © 2027 Commonwealth Toy Store. All Rights Reserved.</small></div></footer>
-</div>
-<div id="quickview" class="quickview-modal" aria-modal="true" role="dialog"></div>
-<div id="cart-flyout" class="cart-flyout" aria-live="polite"><button class="flyout-close" id="cart-flyout-close" aria-label="Close">×</button><strong id="flyout-message">Added to shopping cart</strong><p><a href="#cart">View Cart</a> · <a href="#shop">Continue Shopping</a></p></div>
-<script async src="https://www.instagram.com/embed.js"></script><script src="products.js"></script><script src="app.js"></script>
+  </section>
+
+  <section class="view page" data-view="museum">
+    <h1>CWT Museum</h1>
+    <p class="lead">A fun archive of historical Commonwealth product photos, catalogs and PDFs.</p>
+    <div class="museum" id="museum"></div>
+  </section>
+
+  <section class="view page" data-view="account">
+    <h1>My Account</h1>
+    <p>Sign-in and account pages will connect through Shopify. This proof of concept doesn’t create accounts or collect any customer data.</p>
+  </section>
+
+  <section class="view page" data-view="cart">
+    <h1>Shopping Cart</h1>
+    <div id="cart-body"></div>
+    <p class="note">Demo cart saved only in this browser. Checkout isn’t connected yet.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>Commonwealth Toy &amp; Novelty Co., Inc.</div>
+  <small>Copyright 2027 © CWT Toy Store · All Rights Reserved</small>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="lightbox" hidden><button aria-label="Close">×</button><img alt=""></div>
+<script src="products.js"></script>
+<script src="museum.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
