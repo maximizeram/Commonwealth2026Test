@@ -69,7 +69,7 @@ main{max-width:1240px;margin:0 auto;padding:0 16px 40px}
 .art{position:relative;aspect-ratio:1;overflow:hidden;background:#2a96ad;display:block}
 /* burst: oversized so the square never shows its corners while spinning */
 .burst{position:absolute;left:50%;top:50%;width:152%;max-width:none;height:auto;aspect-ratio:1;transform:translate(-50%,-50%) rotate(0deg);transform-origin:50% 50%;animation:spin 22s linear infinite;animation-play-state:paused;will-change:transform}
-.card:hover .burst,.card:focus-within .burst{position:absolute;left:50%;top:50%;width:152%;max-width:none;height:auto;aspect-ratio:1;transform:translate(-50%,-50%) rotate(0deg);transform-origin:50% 50%;animation:spin 22s linear infinite;animation-play-state:paused;will-change:transform}   /* spins only on hover/focus, slowly */
+.card:hover .burst,.card:focus-within .burst{animation-play-state:running}   /* spins only on hover/focus, slowly; pauses in place when the mouse leaves */
 @keyframes spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 .photo{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 .soon{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;text-align:center;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.5);padding:12px}
@@ -80,18 +80,24 @@ main{max-width:1240px;margin:0 auto;padding:0 16px 40px}
 .btn.solid{background:var(--ink);color:#fff}
 
 
-/* ---------- media link tiles ---------- */
+/* ---------- media tiles (each shows a preview of its media) ---------- */
 .media-h{font-size:1.15rem;margin:30px 0 10px}
-.media{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.tile{position:relative;border:1.5px solid var(--ink);background:#fff;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink);text-align:center;padding:20px;transition:transform .15s,box-shadow .15s}
-.tile:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(28,43,52,.2)}
-.tile svg{width:44px;height:44px}
-.tile b{font-size:1.5rem}
-.tile span{font-size:.9rem;border-bottom:3px solid var(--gold)}
-.tile .n{position:absolute;top:8px;right:8px;width:24px;height:24px;border:1.5px solid var(--ink);background:#fff;display:grid;place-items:center;font:700 .8rem var(--font);font-style:normal}
-.t-insta{background:linear-gradient(135deg,#fdf1d8,#fbd5df 55%,#e3d3f5)}
-.t-yt{background:#fff1f0}.t-yt svg{color:#d6001c}
-.t-amz{background:linear-gradient(#fff,#fff6e0)}.t-amz b.amz{font-size:2rem;letter-spacing:-.02em}
+.media{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.tile{border:1.5px solid var(--ink);background:#fff;display:flex;flex-direction:column;height:430px;overflow:hidden}
+.tile .preview{position:relative;flex:1;min-height:0;overflow:hidden;display:block;background:#111}
+.tile .cap{display:block;padding:10px 12px;border-top:1.5px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;font-size:.9rem}
+.tile .cap b{margin-right:6px;font-size:1rem}
+.tile .cap:hover{background:var(--teal);color:#fff}
+.t-insta .preview{background:#fff;overflow:hidden}
+.t-insta .instagram-media{margin:0!important;min-width:0!important;max-width:none!important;width:100%!important;border:0!important;box-shadow:none!important}
+.t-yt .preview img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;background:#d6001c}
+.play::after{content:"";position:absolute;left:27px;top:14px;border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.t-yt .preview:hover .play{background:#ff1a38}
+.t-amz .preview{background:linear-gradient(#fff,#fff6e0)}
+.collage{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0}
+.collage img{width:100%;height:100%;object-fit:contain;padding:10px;background:linear-gradient(135deg,#2a96ad,#3dafc6)}
+.collage img:nth-child(2),.collage img:nth-child(3){background:linear-gradient(135deg,#3dafc6,#2a96ad)}
 
 /* ---------- museum ---------- */
 .museum{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
@@ -131,7 +137,7 @@ main{max-width:1240px;margin:0 auto;padding:0 16px 40px}
   .collection-bar{flex-wrap:wrap}
   .contact{grid-template-columns:1fr}
   .media{grid-template-columns:1fr}
-  .tile{min-height:140px}
+  .tile{height:420px}
 }
-@media (hover:none){.burst{position:absolute;left:50%;top:50%;width:152%;max-width:none;height:auto;aspect-ratio:1;transform:translate(-50%,-50%) rotate(0deg);transform-origin:50% 50%;animation:spin 22s linear infinite;animation-play-state:paused;will-change:transform}}   /* touch screens have no hover: slow constant drift */
-@media (prefers-reduced-motion:reduce){.burst{position:absolute;left:50%;top:50%;width:152%;max-width:none;height:auto;aspect-ratio:1;transform:translate(-50%,-50%) rotate(0deg);transform-origin:50% 50%;animation:spin 22s linear infinite;animation-play-state:paused;will-change:transform}}
+@media (hover:none){.burst{animation-play-state:running;animation-duration:40s}}   /* touch screens have no hover: slow constant drift */
+

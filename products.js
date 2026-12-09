@@ -33,12 +33,8 @@ window.PRODUCTS = [
   P('pig-moustache',     5, 'Moustache Pig',        'Pigs', 1000, 'Moustache.png'),
   P('king-neutral', '6', 'King Pig (Neutral)', 'Pigs', 1000, 'King.png'),
   P('king-happy',   '6', 'King Pig (Happy)',   'Pigs', 500,  'King.png'),
-  P('hat-birdday',      0, 'Plush Hat – Birdday',      'Hats', 1000, 'hat-birdday.png', {price: 19.99}),
-  P('hat-helmet',       0, 'Plush Hat – Helmet',       'Hats', 1000, 'hat-helmet.png', {price: 19.99}),
-  P('hat-cowboy',       0, 'Plush Hat – Cowboy',       'Hats', 1000, 'hat-cowboy.png', {price: 19.99}),
-  P('hat-miner',        0, 'Plush Hat – Miner',        'Hats', 500,  'hat-miner.png', {price: 24.99}),
-  P('hat-construction', 0, 'Plush Hat – Construction', 'Hats', 500,  'hat-construction.png', {price: 24.99}),
-  P('hat-sombrero',     0, 'Plush Hat – Sombrero',     'Hats', 500,  'hat-sombrero.png', {price: 24.99}),
+  P('hat-pack-1', 0, 'Plush Hat Pack 1 (Birdday, Helmet, Cowboy)',    'Hats', 1000, 'hat-pack-1.png', {price: 19.99}),
+  P('hat-pack-2', 0, 'Plush Hat Pack 2 (Miner, Construction, Sombrero)', 'Hats', 500,  'hat-pack-2.png', {price: 19.99}),
   { id: 'blues-pack', name: '4" The Blues 3-Pack – Angry Birds Classic Plush', group: 'Birds',
     pcs: 1000, photo: 'TheBlues.png', price: 79.99, status: 'presale' }
 ];

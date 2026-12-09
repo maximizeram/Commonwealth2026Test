@@ -50,7 +50,7 @@
             <option value="all">Angry Birds Classic Collection</option>
             <option value="Birds">Birds</option>
             <option value="Pigs">Pigs</option>
-            <option value="Hats">Hats (sold separately)</option>
+            <option value="Hats">Hat Packs (sold separately from pigs)</option>
           </select>
           <span id="count"></span>
         </div>
@@ -60,14 +60,23 @@
 
     <h2 class="media-h">From around the flock</h2>
     <div class="media" id="media">
-      <a class="tile t-insta" href="https://www.instagram.com/maximusovrdrv/" target="_blank" rel="noopener"><i class="n">1</i>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2"/></svg>
-        <b>Instagram</b><span>@maximusovrdrv ›</span></a>
-      <a class="tile t-yt" href="https://www.youtube.com/@MaximusOverdrive/videos" target="_blank" rel="noopener"><i class="n">2</i>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3z"/></svg>
-        <b>YouTube</b><span>Watch our videos ›</span></a>
-      <a class="tile t-amz" href="#" target="_blank" rel="noopener sponsored"><i class="n">3</i>
-        <b class="amz">amazon</b><span>Find us on Amazon ›</span></a>
+      <div class="tile t-insta">
+        <div class="preview"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/BVFpxOXDKHZ/" data-instgrm-version="14"><a href="https://www.instagram.com/p/BVFpxOXDKHZ/">View on Instagram</a></blockquote></div>
+        <a class="cap" href="https://www.instagram.com/maximusovrdrv/" target="_blank" rel="noopener"><b>Instagram</b> @maximusovrdrv ›</a>
+      </div>
+      <div class="tile t-yt">
+        <a class="preview" href="https://www.youtube.com/watch?v=HqhCAXqZarM" target="_blank" rel="noopener" aria-label="Watch the video on YouTube">
+          <img src="https://i.ytimg.com/vi/HqhCAXqZarM/hqdefault.jpg" alt="Video preview" loading="lazy">
+          <span class="play" aria-hidden="true"></span>
+        </a>
+        <a class="cap" href="https://www.youtube.com/@MaximusOverdrive/videos" target="_blank" rel="noopener"><b>YouTube</b> More videos ›</a>
+      </div>
+      <div class="tile t-amz">
+        <a class="preview" href="https://www.amazon.com" target="_blank" rel="noopener sponsored" aria-label="Shop on Amazon">
+          <span class="collage"><img src="assets/products/Red.png" alt=""><img src="assets/products/Chuck.png" alt=""><img src="assets/products/Bomb.png" alt=""><img src="assets/products/Matilda.png" alt=""></span>
+        </a>
+        <a class="cap" href="https://www.amazon.com" target="_blank" rel="noopener sponsored"><b>amazon</b> Find us on Amazon ›</a>
+      </div>
     </div>
   </section>
 
@@ -129,6 +138,7 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="lightbox" hidden><button aria-label="Close">×</button><img alt=""></div>
+<script async src="https://www.instagram.com/embed.js"></script>
 <script src="products.js"></script>
 <script src="museum.js"></script>
 <script src="app.js"></script>

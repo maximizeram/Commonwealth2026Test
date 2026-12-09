@@ -6,9 +6,9 @@ To preview locally: `python3 -m http.server 8000` in this folder, then open http
 ## Edit things
 - **products.js** – one line per product. `pcs` = run size (500–4000) and drives the badge, "Rare" (<=500 pcs) and the placeholder price. `photo` = file in assets/products/ (blank shows "Photo coming soon"). `tag:'New'` adds a New ribbon. `status:'presale'` moves it to the Presale page.
 - **museum.js** – list files you drop in assets/museum/ (`type:'image'` for jpg/png, `type:'pdf'` for PDFs).
-- **Golf Club Covers ad / Amazon tile** – set the `href="#"` on `.side-ad` and `.t-amz` in index.html.
+- **Media row** (index.html, `#media`) – Instagram post embed, a YouTube thumbnail (video id `HqhCAXqZarM`, swap it for any video), and an Amazon tile that links to amazon.com for now.
 - **Social icons** – set the YouTube / Instagram links at the top of index.html.
-- **Burst** – assets/ab-burst.svg spins on card hover (styles.css, `.burst`, 22s per turn; raise the number to slow it down).
+- **Burst** – assets/ab-burst.svg spins on card hover (styles.css, `.burst`, 22s per turn; raise the number to slow it down; the Mac "Reduce motion" setting does not disable it).
 - **Banner** – assets/ab-banner.svg scales to the full width of any screen, so it is never cropped on a portrait phone.
 
 ## Shopify later
