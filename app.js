@@ -48,7 +48,7 @@
     if (v === 'home') { term = ''; $('#q').value = ''; renderGrid(); }
     scrollTo({top: 0});
   }
-  addEventListener('hashchange', route); route();
+  addEventListener('hashchange', route);
   $('#menu-btn').addEventListener('click', e => {
     const open = $('#menu').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(open));
   });
@@ -93,4 +93,5 @@
   $('#museum').addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z) { $('img', lb).src = z.dataset.zoom; lb.hidden = false; } });
   lb.addEventListener('click', () => { lb.hidden = true; });
 
+  route();   // first route runs last, after cart and museum code is defined
 })();
