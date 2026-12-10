@@ -8,6 +8,12 @@ Click any card to open its product page (`#product/<id>`): big image, thumbnails
 In **products.js**, give any product `gallery: [{f:'gallery/file.webp', l:'Front'}, ...]` (files live in assets/products/) and `desc: 'text'`.
 Red (Angry) already has the 6-view turnaround. Products without them show their single photo and an auto-written description. The descriptions are placeholders: edit them.
 
+## Museum books (flip / scroll reader)
+A `type:'book'` entry in **museum.js** adds a card that opens a reader: two-page flip on wide screens, single page on phones, plus a Scroll mode and a Download PDF button.
+To add or update a book, run from the site folder (needs Python + Pillow, and poppler: `brew install poppler`):
+`python3 tools/make-book-pages.py MyBook.pdf book-id`
+It writes the page images, cover thumbnail and a lightweight web PDF into `assets/books/book-id/` and prints the museum.js entry to paste in.
+
 ## Edit things
 - **products.js** – one line per product. `pcs` = run size (500–4000) and drives the badge, "Rare" (<=500 pcs) and the placeholder price. `photo` = file in assets/products/ (blank shows "Photo coming soon"). `tag:'New'` adds a New ribbon. `status:'presale'` moves it to the Presale page.
 - **museum.js** – list files you drop in assets/museum/ (`type:'image'` for jpg/png, `type:'pdf'` for PDFs).

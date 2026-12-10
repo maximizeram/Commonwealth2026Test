@@ -88,7 +88,11 @@
   const titles = {home:1, 'angry-birds':1, presale:1, about:1, shipping:1, contact:1, museum:1, account:1, cart:1};
   function route() {
     let v = (location.hash || '#home').slice(1), view, product = null;
-    if (v.startsWith('product/')) {
+    let book = null;
+    if (v.startsWith('book/')) {
+      book = (window.MUSEUM || []).find(m => m.type === 'book' && m.id === decodeURIComponent(v.slice(5)));
+      v = book ? 'museum' : 'museum'; view = book ? 'book' : 'museum';
+    } else if (v.startsWith('product/')) {
       product = items.find(x => x.id === decodeURIComponent(v.slice(8)));
       v = product ? (product.status === 'presale' ? 'presale' : 'angry-birds') : 'home';
       view = product ? 'product' : 'home';
@@ -97,12 +101,13 @@
       view = v === 'angry-birds' ? 'home' : v;     // both show the full collection
     }
     if (product) renderProduct(product);
+    if (book && window.CWTBook) window.CWTBook.render(book, $('#bookview'));
     $$('.view').forEach(s => s.classList.toggle('on', s.dataset.view === view));
     $$('#menu a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + v));
     $('#menu').classList.remove('open'); $('#menu-btn').setAttribute('aria-expanded', 'false');
     if (v === 'cart') renderCart();
     if (v === 'home') { term = ''; $('#q').value = ''; renderGrid(); }
-    scrollTo({top: 0});
+    if (book) $('#bookview').scrollIntoView({behavior: 'instant', block: 'start'}); else scrollTo({top: 0});   // book pages open right at the reader
   }
   addEventListener('hashchange', route);
   $('#menu-btn').addEventListener('click', e => {
@@ -140,11 +145,16 @@
   /* ---------- museum (reads museum.js) ---------- */
   const lb = $('#lightbox');
   $('#museum').innerHTML = (window.MUSEUM || []).map(m => {
+    if (m.type === 'book') {
+      const href = `#book/${esc(m.id)}`;
+      return `<figure class="m-item book"><a href="${href}" aria-label="Read ${esc(m.title)}"><img class="thumb" src="${esc(m.pages.dir)}thumb.${esc(m.pages.ext || 'webp')}" alt="${esc(m.title)} cover" loading="lazy"></a>
+        <figcaption><span class="m-tag">Book</span><b>${esc(m.title)}</b>${m.by ? 'By ' + esc(m.by) + '<br>' : ''}${esc(m.caption || '')}<a class="btn solid" href="${href}">Read the book ›</a></figcaption></figure>`;
+    }
     const src = `assets/museum/${m.file}`;
     const media = m.type === 'pdf'
       ? `<a class="pdf" href="${src}" target="_blank" rel="noopener">PDF ↗</a>`
-      : `<img class="thumb" src="${src}" alt="${m.title}" data-zoom="${src}" loading="lazy">`;
-    return `<figure class="m-item">${media}<figcaption><b>${m.title}</b>${m.caption || ''}</figcaption></figure>`;
+      : `<img class="thumb" src="${src}" alt="${esc(m.title)}" data-zoom="${src}" loading="lazy">`;
+    return `<figure class="m-item">${media}<figcaption><b>${esc(m.title)}</b>${esc(m.caption || '')}</figcaption></figure>`;
   }).join('');
   $('#museum').addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z) { $('img', lb).src = z.dataset.zoom; lb.hidden = false; } });
   lb.addEventListener('click', () => { lb.hidden = true; });
