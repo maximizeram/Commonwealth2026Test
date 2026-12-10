@@ -1,10 +1,23 @@
-/* One-product Storefront API pilot. Existing layout and museum are unchanged. */
+/* Multi-product Storefront connection. Existing layout and museum are unchanged. */
 (async () => {
   const c = window.CWT_SHOPIFY;
   const notice = document.querySelector('[data-view="cart"] .note');
-  const say = text => { if (notice) notice.textContent = text; };
-  const local = (window.PRODUCTS || []).find(p => p.id === c.localProductId);
-  let variant, cart = null, busy = false;
+  // Visible status line above the grid so problems show on the home page, not just the cart page.
+  const bar = document.createElement('p');
+  bar.id = 'shop-status';
+  bar.style.cssText = 'margin:8px 0;padding:8px 12px;border:1.5px solid #1c2b34;background:#fff;font-size:.9rem';
+  const anchor = document.querySelector('.collection-bar');
+  if (anchor) anchor.parentNode.insertBefore(bar, anchor);
+  const say = (text, isError) => {
+    if (notice) notice.textContent = text;
+    bar.textContent = 'Shopify: ' + text;
+    bar.style.borderColor = isError ? '#d6001c' : '#1c2b34';
+    if (isError) console.error('[Shopify]', text);
+  };
+  const hint = location.protocol === 'file:' ? ' Tip: open the site through a local web server (python3 -m http.server), not by double-clicking index.html.' : '';
+  const variants = new Map();
+  const issues = [];
+  let cart = null, busy = false;
   const key = `cwt-shopify-cart:${c.domain}:${c.country}`;
   const fields = `id checkoutUrl totalQuantity cost { subtotalAmount { amount currencyCode } totalAmount { amount currencyCode } } lines(first: 100) { nodes { id quantity cost { totalAmount { amount currencyCode } } merchandise { ... on ProductVariant { id title product { title } } } } }`;
   const money = m => new Intl.NumberFormat('en-US', {style:'currency', currency:m.currencyCode}).format(Number(m.amount));
@@ -14,7 +27,7 @@
       method:'POST', headers:{'Content-Type':'application/json','X-Shopify-Storefront-Access-Token':c.publicAccessToken},
       body:JSON.stringify({query, variables})
     });
-    if (!response.ok) throw new Error(`Shopify request failed (${response.status}).`);
+    if (!response.ok) throw new Error(`Shopify request failed (${response.status}).` + (response.status === 401 || response.status === 403 ? ' The token was rejected: use the PUBLIC Storefront token created for this store.' : ''));
     const result = await response.json();
     if (result.errors?.length) throw new Error(result.errors.map(e => e.message).join(' '));
     return result.data;
@@ -32,13 +45,16 @@
   }
   function decorate() {
     document.querySelectorAll('[data-add]').forEach(button => {
-      const connected = button.dataset.add === c.localProductId && variant;
+      const variant = variants.get(button.dataset.add);
+      const connected = Boolean(variant);
       button.disabled = !connected || !variant.availableForSale;
-      button.title = connected ? (variant.availableForSale ? '' : 'Unavailable in Shopify') : 'Not connected in this one-product pilot';
+      button.title = connected ? (variant.availableForSale ? '' : 'Unavailable in Shopify') : 'Not connected yet';
       if (connected) {
-        const card = button.closest('.card');
-        card.querySelector('h3').textContent = variant.productTitle;
-        card.querySelector('.price').textContent = money(variant.price);
+        const box = button.closest('.card, .detail');   // grid card or product page
+        const title = box && box.querySelector('h3, .d-title');
+        const price = box && box.querySelector('.price');
+        if (title) title.textContent = variant.productTitle;
+        if (price) price.textContent = money(variant.price);
         button.textContent = variant.availableForSale ? 'Add to Cart' : 'Sold out';
       }
     });
@@ -50,13 +66,14 @@
     const checkout = event.target.closest('[data-shop-checkout]');
     if (!add && !change && !checkout) return;
     event.preventDefault(); event.stopImmediatePropagation();
-    if (busy || !variant) return;
+    if (busy) return;
     if (checkout) { if (cart) location.assign(cart.checkoutUrl); return; }
     busy = true; say('Updating Shopify cart…');
     try {
       let data, payload;
       if (add) {
-        if (add.dataset.add !== c.localProductId || !variant.availableForSale) return;
+        const variant = variants.get(add.dataset.add);
+        if (!variant || !variant.availableForSale) { say('That product is not available to buy right now.', true); return; }
         if (!cart) {
           data = await api(`mutation Create($input: CartInput!) { cartCreate(input: $input) { cart { ${fields} } userErrors { message } } }`, {input:{buyerIdentity:{countryCode:c.country},lines:[{merchandiseId:variant.id,quantity:1}]}});
           payload = data.cartCreate;
@@ -78,27 +95,39 @@
       if (!payload.cart) throw new Error('Cart unavailable. Reload the page to start a new cart.');
       keep(payload.cart); say('Shopify cart connected. Review final shipping and taxes at checkout.');
       if (add) location.hash = '#cart';
-    } catch (error) { say(error.message); }
+    } catch (error) { say(error.message + hint, true); }
     finally { busy = false; }
   }, true);
   new MutationObserver(decorate).observe(document.querySelector('#grid'), {childList:true});
+  new MutationObserver(decorate).observe(document.querySelector('#detail'), {childList:true});   // product page
   addEventListener('hashchange', render);
   decorate(); render();
-  if (!c.publicAccessToken || !c.productHandle) {
-    say('Pilot setup needed: add your PUBLIC Storefront token and product handle to shopify-config.js. Shopping is disabled until configured.');
+  if (!c.publicAccessToken) {
+    say('Setup needed: add your PUBLIC Storefront token to shopify-config.js. Shopping is disabled until configured.', true);
     return;
   }
   try {
-    const data = await api(`query Product($handle: String!, $country: CountryCode!) @inContext(country:$country) { product(handle:$handle) { title variants(first:2) { nodes { id title availableForSale price { amount currencyCode } } } } }`, {handle:c.productHandle,country:c.country});
-    if (!data.product) throw new Error('Product not found. Check the handle and storefront publication.');
-    if (data.product.variants.nodes.length !== 1) throw new Error('This pilot needs a product with exactly one variant. Variant selection is not implemented.');
-    variant = {...data.product.variants.nodes[0],productTitle:data.product.title};
+    // Load all mapped products at the same time; one unfinished product does not block the others.
+    const mapped = Object.entries(c.productHandles || {}).filter(([, handle]) => handle);
+    await Promise.all(mapped.map(async ([localId, handle]) => {
+      const item = (window.PRODUCTS || []).find(p => p.id === localId);
+      if (!item) { issues.push(`${localId}: no card with that id`); return; }
+      if (item.status === 'presale') { issues.push(`${localId}: presale purchases are not enabled yet`); return; }
+      try {
+        const data = await api(`query Product($handle: String!, $country: CountryCode!) @inContext(country:$country) { product(handle:$handle) { title variants(first:2) { nodes { id title availableForSale price { amount currencyCode } } } } }`, {handle,country:c.country});
+        if (!data.product) throw new Error('not found; check the handle and Headless publication');
+        if (data.product.variants.nodes.length !== 1) throw new Error('needs exactly one variant');
+        variants.set(localId, {...data.product.variants.nodes[0],productTitle:data.product.title});
+        decorate();
+      } catch (error) { issues.push(`${localId}: ${error.message}`); }
+    }));
     let saved;
     try { saved = localStorage.getItem(key); } catch (_) {}
     if (saved) {
       const restored = await api(`query Cart($id: ID!) { cart(id:$id) { ${fields} } }`, {id:saved});
       keep(restored.cart);
     }
-    decorate(); say('Shopify connected for one product. Other product buttons are disabled during this pilot.');
-  } catch (error) { variant = null; decorate(); say(error.message); }
+    decorate();
+    say(`${variants.size} of ${mapped.length} mapped products connected. Unmapped products and presale purchases are disabled.${issues.length ? ' Check: ' + issues.join('; ') : ''}`, issues.length > 0);
+  } catch (error) { decorate(); say(error.message + hint, true); }
 })();

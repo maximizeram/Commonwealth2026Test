@@ -3,6 +3,11 @@
 Static site for GitHub Pages: push these files to the repo root and enable Pages. No build step.
 To preview locally: `python3 -m http.server 8000` in this folder, then open http://127.0.0.1:8000 (YouTube needs a real http address, not file://).
 
+## Product pages and image galleries
+Click any card to open its product page (`#product/<id>`): big image, thumbnails + arrows (and the left/right arrow keys), description, specs, Add to Cart.
+In **products.js**, give any product `gallery: [{f:'gallery/file.webp', l:'Front'}, ...]` (files live in assets/products/) and `desc: 'text'`.
+Red (Angry) already has the 6-view turnaround. Products without them show their single photo and an auto-written description. The descriptions are placeholders: edit them.
+
 ## Edit things
 - **products.js** – one line per product. `pcs` = run size (500–4000) and drives the badge, "Rare" (<=500 pcs) and the placeholder price. `photo` = file in assets/products/ (blank shows "Photo coming soon"). `tag:'New'` adds a New ribbon. `status:'presale'` moves it to the Presale page.
 - **museum.js** – list files you drop in assets/museum/ (`type:'image'` for jpg/png, `type:'pdf'` for PDFs).

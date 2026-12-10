@@ -69,7 +69,7 @@ main{max-width:1240px;margin:0 auto;padding:0 16px 40px}
 .art{position:relative;aspect-ratio:1;overflow:hidden;background:#2a96ad;display:block}
 /* burst: oversized so the square never shows its corners while spinning */
 .burst{position:absolute;left:50%;top:50%;width:152%;max-width:none;height:auto;aspect-ratio:1;transform:translate(-50%,-50%) rotate(0deg);transform-origin:50% 50%;animation:spin 22s linear infinite;animation-play-state:paused;will-change:transform}
-.card:hover .burst,.card:focus-within .burst{animation-play-state:running}   /* spins only on hover/focus, slowly; pauses in place when the mouse leaves */
+.card:hover .burst,.card:focus-within .burst,.stage:hover .burst,.stage:focus-within .burst{animation-play-state:running}   /* spins only on hover/focus, slowly; pauses in place when the mouse leaves */
 @keyframes spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 .photo{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 .soon{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;text-align:center;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.5);padding:12px}
@@ -79,6 +79,30 @@ main{max-width:1240px;margin:0 auto;padding:0 16px 40px}
 .btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
 .btn.solid{background:var(--ink);color:#fff}
 
+
+/* ---------- product page + gallery ---------- */
+.back{display:inline-block;margin:16px 0 10px;color:var(--ink);font-weight:700;text-decoration:none}
+.back:hover{color:var(--red)}
+.detail{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start;margin-bottom:10px}
+.stage{position:relative;aspect-ratio:1;overflow:hidden;background:#2a96ad;border:1.5px solid var(--ink)}
+.d-main{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.g-nav{position:absolute;top:50%;width:40px;height:56px;margin-top:-28px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:700 1.6rem var(--font);cursor:pointer;z-index:2}
+.g-nav.prev{left:0;border-left:0}.g-nav.next{right:0;border-right:0}
+.g-nav:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.thumbs button{aspect-ratio:1;border:1.5px solid var(--ink);padding:0;background:#2a96ad;cursor:pointer;opacity:.7;outline-offset:2px}
+.thumbs button img{width:100%;height:100%;object-fit:contain}
+.thumbs button:hover{opacity:1}
+.thumbs button[aria-current="true"]{opacity:1;outline:3px solid var(--red)}
+.d-cap{font-size:.85rem;color:#46606d;margin:8px 0 0;min-height:1.3em}
+.d-info h1{margin:0 0 8px;font-size:1.6rem;line-height:1.25}
+.d-meta{display:flex;gap:8px;align-items:center;margin-bottom:8px;font-weight:700}
+.d-info .price{margin:0 0 12px;font-size:1.6rem}
+.d-desc{margin:0 0 14px;max-width:52ch}
+.d-specs{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0 0 16px;padding-top:12px;border-top:1.5px solid var(--ink)}
+.d-specs dt{font-weight:700}.d-specs dd{margin:0}
+.d-info .btn{margin:0;min-width:220px}
+.card .art{cursor:pointer}.card{cursor:default}.card h3{cursor:pointer}
 
 /* ---------- media tiles (each shows a preview of its media) ---------- */
 .media-h{font-size:1.15rem;margin:30px 0 10px}
@@ -136,6 +160,7 @@ main{max-width:1240px;margin:0 auto;padding:0 16px 40px}
   .grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .collection-bar{flex-wrap:wrap}
   .contact{grid-template-columns:1fr}
+  .detail{grid-template-columns:1fr;gap:18px}
   .media{grid-template-columns:1fr}
   .tile{height:420px}
 }
