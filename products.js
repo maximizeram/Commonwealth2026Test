@@ -21,11 +21,11 @@ const P = (id, size, name, group, pcs, photo, extra = {}) => ({
   price: PRICE_BY_PCS[pcs] || 39.99, ...extra
 });
 window.PRODUCTS = [
-  P('red-angry',   5, 'Red (Angry)',       'Birds', 4000, 'Red.png', {
+  P('red-angry',   5, 'Red (Angry)',       'Birds', 4000, 'Red_Angry.png', {
     gallery: RED_TURNAROUND,
     desc: 'The leader of the flock, in his trademark angry expression. This 5-inch Classic plush has embroidered eyes and brows and a soft tuft on top. Use the gallery to turn him all the way around.' }),
-  P('red-happy',   5, 'Red (Happy)',       'Birds', 2000, 'Red_Happy.png'),
-  P('red-injured', 5, 'Red (Injured)',     'Birds', 1000, 'Red.png'),
+  P('red-happy',   5, 'Red (Happy)',       'Birds', 2000, 'Red_Surprised.png'),
+  P('red-injured', 5, 'Red (Injured)',     'Birds', 1000, 'Red_Injured.png'),
   P('chuck-angry',   5, 'Chuck (Angry)',   'Birds', 4000, 'Chuck.png'),
   P('chuck-happy',   5, 'Chuck (Happy)',   'Birds', 2000, 'Chuck.png'),
   P('chuck-injured', 5, 'Chuck (Injured)', 'Birds', 1000, 'Chuck.png'),
