@@ -45,7 +45,7 @@ window.PRODUCTS = [
   P('pig-scared',  5, 'Minion Pig (Scared)',  'Pigs', 1000, 'Minion_Scared.png'),
   P('pig-moustache',     5, 'Moustache Pig',        'Pigs', 1000, 'Moustache.png'),
   P('king-neutral', '6', 'King Pig (Neutral)', 'Pigs', 1000, 'King.png'),
-  P('king-happy',   '6', 'King Pig (Happy)',   'Pigs', 500,  'King.png'),
+  P('king-happy',   '6', 'King Pig (Happy)',   'Pigs', 500,  'King_Happy.png'),
   P('hat-pack-1', 0, 'Plush Hat Pack 1 (Birdday, Helmet, Cowboy)',    'Hats', 1000, 'hat-pack-1.png', {price: 19.99}),
   P('hat-pack-2', 0, 'Plush Hat Pack 2 (Miner, Construction, Sombrero)', 'Hats', 500,  'hat-pack-2.png', {price: 19.99}),
   { id: 'blues-pack', size: '4', short: 'The Blues 3-Pack', name: '4" The Blues 3-Pack – Angry Birds Classic Plush', group: 'Birds',
